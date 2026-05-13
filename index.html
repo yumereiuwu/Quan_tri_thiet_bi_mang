@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn Thi Vấn Đáp – Mạng Máy Tính</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d4a;
+    --accent: #3b82f6;
+    --accent2: #60a5fa;
+    --accent3: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --green: #10b981;
+    --red: #ef4444;
+    --purple: #8b5cf6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #0f172a 100%);
+    border-bottom: 2px solid #312e81;
+    padding: 32px 24px 24px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #60a5fa, #a78bfa, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+  .header p { color: var(--text-dim); font-size: 0.82rem; }
+  .badge { display: inline-block; background: #f59e0b22; color: #f59e0b; border: 1px solid #f59e0b55; border-radius: 20px; padding: 2px 12px; font-size: 0.75rem; font-weight: 600; margin-top: 8px; }
+
+  /* NAV */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .nav a {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .nav a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+
+  /* TOPIC CARD */
+  .topic {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    scroll-margin-top: 120px;
+  }
+  .topic-header {
+    background: linear-gradient(135deg, #1e2d4a, #0f1f3d);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .topic-num {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .topic-title { font-size: 0.95rem; font-weight: 700; color: var(--accent2); flex: 1; }
+  .topic-toggle { color: var(--text-muted); font-size: 1.1rem; transition: transform 0.3s; }
+  .topic.open .topic-toggle { transform: rotate(180deg); }
+
+  .topic-body { padding: 24px; display: none; }
+  .topic.open .topic-body { display: block; }
+
+  /* SECTIONS */
+  .section { margin-bottom: 24px; }
+  .section:last-child { margin-bottom: 0; }
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 16px;
+    background: var(--accent3);
+    border-radius: 2px;
+  }
+
+  /* DEFINITION BOX */
+  .def-box {
+    background: #0f2040;
+    border: 1px solid #1e4080;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+  }
+  .def-box strong { color: var(--accent2); }
+
+  /* EXAMPLE BOX */
+  .example {
+    background: #0d2818;
+    border: 1px solid #1a4a2e;
+    border-left: 4px solid var(--green);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 0.85rem;
+    color: #86efac;
+  }
+  .example::before { content: "📌 Ví dụ: "; font-weight: 700; color: var(--green); }
+
+  /* NOTE BOX */
+  .note {
+    background: #2d1b00;
+    border: 1px solid #78350f;
+    border-left: 4px solid var(--accent3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-size: 0.85rem;
+    color: #fcd34d;
+  }
+  .note::before { content: "⚠️ Lưu ý: "; font-weight: 700; }
+
+  /* LISTS */
+  ul, ol { padding-left: 20px; }
+  li { margin-bottom: 6px; font-size: 0.88rem; color: var(--text-dim); }
+  li strong { color: var(--text); }
+
+  /* TABLE */
+  .tbl { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.83rem; }
+  .tbl th { background: #1e2d4a; color: var(--accent2); padding: 8px 12px; text-align: left; border: 1px solid var(--border); font-weight: 700; }
+  .tbl td { padding: 8px 12px; border: 1px solid var(--border); color: var(--text-dim); vertical-align: top; }
+  .tbl tr:nth-child(even) td { background: #0d1626; }
+
+  /* CODE */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: #1e2d4a;
+    color: #93c5fd;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px dashed var(--border); margin: 18px 0; }
+
+  p { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 10px; }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    background: #1e3a5f;
+    color: #93c5fd;
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .tag.green { background: #0d2818; color: #6ee7b7; }
+  .tag.yellow { background: #2d1b00; color: #fcd34d; }
+  .tag.red { background: #2d0a0a; color: #fca5a5; }
+  .tag.purple { background: #1e1b4b; color: #c4b5fd; }
+
+  /* SCROLL TOP */
+  .top-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px #3b82f655;
+    z-index: 200;
+  }
+
+  .open-all-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: auto;
+    font-family: inherit;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📡 Ôn Thi Vấn Đáp – Mạng Máy Tính</h1>
+  <p>Tài liệu ôn tập đầy đủ 18 chủ đề · Có định nghĩa, phân tích & ví dụ thực tế</p>
+  <span class="badge">⏰ Còn 2 ngày – Cày thôi!</span>
+</div>
+
+<div class="nav">
+  <button class="open-all-btn" onclick="toggleAll()">📂 Mở tất cả</button>
+  <a href="#t1">CD1</a><a href="#t2">CD2</a><a href="#t3">CD3</a><a href="#t4">CD4</a><a href="#t5">CD5</a>
+  <a href="#t6">CD6</a><a href="#t7">CD7</a><a href="#t8">CD8</a><a href="#t9">CD9</a><a href="#t10">CD10</a>
+  <a href="#t11">CD11</a><a href="#t12">CD12</a><a href="#t13">CD13</a><a href="#t14">CD14</a><a href="#t15">CD15</a>
+  <a href="#t16">CD16</a><a href="#t17">CD17</a><a href="#t18">CD18</a>
+</div>
+
+<div class="container">
+
+<!-- ===== CHỦ ĐỀ 1 ===== -->
+<div class="topic open" id="t1">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">01</div>
+    <div class="topic-title">Định nghĩa mạng máy tính · Nhu cầu kết nối · Đặc trưng kỹ thuật</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Định nghĩa</div>
+      <div class="def-box">
+        <strong>Mạng máy tính</strong> là tập hợp các máy tính và thiết bị được kết nối với nhau thông qua <strong>môi trường truyền dẫn</strong> (cáp hoặc sóng vô tuyến) theo một <strong>cấu trúc nhất định</strong>, cho phép các máy tính trao đổi dữ liệu và chia sẻ tài nguyên với nhau.
+      </div>
+      <div class="example">Văn phòng có 20 máy tính, 1 máy in nối với nhau qua switch → tất cả có thể dùng chung máy in và truy cập Internet cùng lúc.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Nhu cầu kết nối mạng</div>
+      <ul>
+        <li><strong>Chia sẻ tài nguyên:</strong> máy in, máy quét, ổ cứng, phần mềm dùng chung → tiết kiệm chi phí</li>
+        <li><strong>Chia sẻ dữ liệu:</strong> file, tài liệu, cơ sở dữ liệu giữa nhiều người</li>
+        <li><strong>Truyền thông:</strong> email, chat, gọi video (Zoom, Teams)</li>
+        <li><strong>Truy cập Internet:</strong> nhiều thiết bị dùng chung 1 đường truyền</li>
+        <li><strong>Làm việc từ xa:</strong> remote desktop, VPN vào công ty</li>
+        <li><strong>Quản lý tập trung:</strong> quản trị viên có thể kiểm soát toàn bộ hệ thống</li>
+        <li><strong>Tăng độ tin cậy:</strong> sao lưu dữ liệu tự động, dự phòng thiết bị</li>
+      </ul>
+      <div class="example">Công ty A có 3 tầng, mỗi tầng 30 nhân viên. Thay vì mỗi người mua máy in riêng (90 máy), chỉ cần 3 máy in nối mạng chia sẻ chung → tiết kiệm chi phí, quản lý dễ hơn.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Đặc trưng kỹ thuật của mạng máy tính</div>
+      <table class="tbl">
+        <tr><th>Đặc trưng</th><th>Giải thích</th><th>Ví dụ</th></tr>
+        <tr><td><strong>Đường truyền</strong></td><td>Môi trường vật lý truyền tín hiệu</td><td>Cáp UTP Cat6, cáp quang, Wi-Fi</td></tr>
+        <tr><td><strong>Tốc độ truyền</strong> (Bandwidth)</td><td>Lượng dữ liệu truyền được trong 1 giây</td><td>10 Mbps, 100 Mbps, 1 Gbps</td></tr>
+        <tr><td><strong>Độ trễ</strong> (Latency)</td><td>Thời gian truyền 1 gói tin từ nguồn đến đích</td><td>LAN: &lt;1ms, Internet: 20–100ms</td></tr>
+        <tr><td><strong>Độ tin cậy</strong></td><td>Tỷ lệ lỗi của đường truyền</td><td>Cáp quang: BER ≈ 10⁻⁹</td></tr>
+        <tr><td><strong>Bảo mật</strong></td><td>Mức độ bảo vệ dữ liệu trên đường truyền</td><td>Mã hóa WPA2, VPN, Firewall</td></tr>
+        <tr><td><strong>Phạm vi</strong></td><td>Khoảng cách kết nối tối đa</td><td>LAN: vài km, WAN: toàn cầu</td></tr>
+        <tr><td><strong>Giao thức</strong></td><td>Tập quy tắc truyền thông</td><td>TCP/IP, HTTP, FTP, SMTP</td></tr>
+      </table>
+      <div class="note">Trong thi vấn đáp, hãy nhớ 3 đặc trưng quan trọng nhất: <strong>tốc độ – độ trễ – độ tin cậy</strong>.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 2 ===== -->
+<div class="topic" id="t2">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">02</div>
+    <div class="topic-title">Phân loại mạng máy tính · Các mạng thông dụng</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Phân loại theo phạm vi địa lý</div>
+      <table class="tbl">
+        <tr><th>Loại mạng</th><th>Phạm vi</th><th>Tốc độ</th><th>Ví dụ</th></tr>
+        <tr><td><strong>PAN</strong> (Personal Area Network)</td><td>Vài mét</td><td>Thấp</td><td>Bluetooth tai nghe ↔ điện thoại</td></tr>
+        <tr><td><strong>LAN</strong> (Local Area Network)</td><td>Phòng → Tòa nhà</td><td>10M–10 Gbps</td><td>Mạng trường học, công ty</td></tr>
+        <tr><td><strong>MAN</strong> (Metropolitan Area Network)</td><td>Thành phố</td><td>10–100 Mbps</td><td>Mạng ngân hàng có nhiều chi nhánh trong TP.HCM</td></tr>
+        <tr><td><strong>WAN</strong> (Wide Area Network)</td><td>Quốc gia, toàn cầu</td><td>Thấp–Cao</td><td>Mạng ATM ngân hàng toàn quốc, Internet</td></tr>
+        <tr><td><strong>GAN</strong> (Global Area Network)</td><td>Toàn thế giới</td><td>Biến đổi</td><td>Internet, mạng vệ tinh</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Phân loại theo chức năng (kiến trúc)</div>
+      <ul>
+        <li><strong>Mạng ngang hàng (Peer-to-Peer – P2P):</strong> Các máy tính ngang quyền nhau, có thể vừa là client vừa là server.<br>
+          <span class="tag green">Ưu</span>: Đơn giản, chi phí thấp &nbsp; <span class="tag red">Nhược</span>: Khó quản lý, kém bảo mật<br>
+          <em style="color:var(--text-muted); font-size:0.82rem;">Ví dụ: Mạng nhỏ ở nhà, BitTorrent</em>
+        </li>
+        <li style="margin-top:10px;"><strong>Mạng khách/chủ (Client/Server):</strong> Có server chuyên cung cấp dịch vụ (file server, mail server, web server), client dùng dịch vụ.<br>
+          <span class="tag green">Ưu</span>: Quản lý tập trung, bảo mật tốt &nbsp; <span class="tag red">Nhược</span>: Chi phí cao, phụ thuộc server<br>
+          <em style="color:var(--text-muted); font-size:0.82rem;">Ví dụ: Hệ thống email công ty (Exchange Server), website (Web Server)</em>
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Các mạng thông dụng</div>
+      <ul>
+        <li><strong>Ethernet (IEEE 802.3):</strong> Mạng LAN có dây phổ biến nhất, tốc độ 10M–10 Gbps</li>
+        <li><strong>Wi-Fi (IEEE 802.11):</strong> Mạng LAN không dây, dùng sóng radio 2.4 GHz và 5 GHz</li>
+        <li><strong>Bluetooth (IEEE 802.15):</strong> Mạng PAN tầm ngắn, dùng cho thiết bị cá nhân</li>
+        <li><strong>Internet:</strong> Mạng WAN toàn cầu, dùng bộ giao thức TCP/IP</li>
+        <li><strong>VPN (Virtual Private Network):</strong> Mạng riêng ảo trên hạ tầng Internet, mã hóa dữ liệu</li>
+        <li><strong>Mạng di động (4G/5G):</strong> Mạng không dây diện rộng qua trạm BTS</li>
+      </ul>
+      <div class="example">Trong công ty: Nhân viên dùng <strong>Ethernet</strong> tại bàn làm việc, dùng <strong>Wi-Fi</strong> trong phòng họp, nhân viên làm việc tại nhà kết nối qua <strong>VPN</strong>.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 3 ===== -->
+<div class="topic" id="t3">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">03</div>
+    <div class="topic-title">Thiết bị ghép nối · Các loại cáp truyền</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Thiết bị ghép nối (Thiết bị mạng)</div>
+      <table class="tbl">
+        <tr><th>Thiết bị</th><th>Tầng OSI</th><th>Chức năng</th><th>Ví dụ</th></tr>
+        <tr><td><strong>Hub</strong></td><td>Tầng 1 (Physical)</td><td>Khuếch đại và phát tín hiệu ra tất cả cổng (broadcast)</td><td>Hub 8 cổng trong mạng nhỏ cũ</td></tr>
+        <tr><td><strong>Repeater</strong></td><td>Tầng 1</td><td>Khuếch đại tín hiệu để kéo dài khoảng cách</td><td>Repeater Wi-Fi mở rộng vùng phủ sóng</td></tr>
+        <tr><td><strong>Bridge</strong></td><td>Tầng 2 (Data Link)</td><td>Kết nối 2 đoạn mạng, lọc theo MAC address</td><td>Nối 2 phân đoạn LAN</td></tr>
+        <tr><td><strong>Switch</strong></td><td>Tầng 2</td><td>Chuyển mạch thông minh dựa trên MAC, tạo kênh riêng cho mỗi cặp cổng</td><td>Switch 24 cổng Cisco SG350</td></tr>
+        <tr><td><strong>Router</strong></td><td>Tầng 3 (Network)</td><td>Định tuyến gói tin giữa các mạng khác nhau theo địa chỉ IP</td><td>Router ADSL tại nhà, Router Cisco ISR</td></tr>
+        <tr><td><strong>Gateway</strong></td><td>Tầng 4–7</td><td>Chuyển đổi giao thức giữa 2 mạng khác nhau hoàn toàn</td><td>Email Gateway chuyển đổi SMTP ↔ X.400</td></tr>
+        <tr><td><strong>Access Point (AP)</strong></td><td>Tầng 2</td><td>Kết nối thiết bị không dây vào mạng có dây</td><td>AP Cisco Aironet, Ubiquiti UAP</td></tr>
+        <tr><td><strong>Modem</strong></td><td>Tầng 1</td><td>Điều chế/giải điều chế tín hiệu số ↔ tương tự</td><td>Modem ADSL, Modem 4G</td></tr>
+      </table>
+      <div class="note">Switch thay thế Hub trong mạng hiện đại vì hiệu quả hơn: Switch gửi dữ liệu đúng cổng đích, Hub gửi tất cả các cổng → Switch không gây đụng độ, băng thông cao hơn.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Các loại cáp truyền</div>
+
+      <p><strong style="color:var(--accent2);">A. Cáp đôi xoắn (Twisted Pair)</strong></p>
+      <ul>
+        <li><strong>UTP (Unshielded Twisted Pair):</strong> Không có vỏ bọc chống nhiễu. Phổ biến nhất.</li>
+        <li><strong>STP (Shielded Twisted Pair):</strong> Có vỏ bọc kim loại chống nhiễu, dùng môi trường nhiều nhiễu điện từ.</li>
+      </ul>
+      <table class="tbl" style="margin-top:8px;">
+        <tr><th>Chuẩn</th><th>Tốc độ tối đa</th><th>Khoảng cách</th><th>Ứng dụng</th></tr>
+        <tr><td>Cat 5e (UTP)</td><td>1 Gbps</td><td>100m</td><td>Văn phòng thông thường</td></tr>
+        <tr><td>Cat 6 (UTP)</td><td>10 Gbps</td><td>55m (10G) / 100m (1G)</td><td>Văn phòng hiện đại</td></tr>
+        <tr><td>Cat 6A</td><td>10 Gbps</td><td>100m</td><td>Data center</td></tr>
+      </table>
+      <div class="example">Kết nối máy tính với switch trong văn phòng: dùng cáp UTP Cat6, đầu bấm RJ-45, chuẩn T568B, dài tối đa 100m.</div>
+
+      <hr class="divider">
+
+      <p><strong style="color:var(--accent2);">B. Cáp đồng trục (Coaxial Cable)</strong></p>
+      <ul>
+        <li>Lõi đồng, bọc cách điện, lưới đồng bọc ngoài. Chống nhiễu tốt hơn UTP.</li>
+        <li>Tốc độ: 10 Mbps – 1 Gbps. Hiện ít dùng trong LAN.</li>
+        <li><strong>Ứng dụng:</strong> Cáp truyền hình (CATV), kết nối ăng-ten.</li>
+      </ul>
+      <div class="example">Cáp truyền hình cáp (cable TV) dùng cáp đồng trục RG-6.</div>
+
+      <hr class="divider">
+
+      <p><strong style="color:var(--accent2);">C. Cáp quang (Fiber Optic)</strong></p>
+      <ul>
+        <li>Truyền tín hiệu bằng ánh sáng. Tốc độ rất cao, không bị nhiễu điện từ.</li>
+        <li><strong>SMF (Single Mode Fiber):</strong> 1 chùm sáng, khoảng cách xa hàng chục km, dùng giữa các tòa nhà/thành phố.</li>
+        <li><strong>MMF (Multi Mode Fiber):</strong> Nhiều chùm sáng, khoảng cách ngắn hơn (~500m), dùng trong tòa nhà.</li>
+        <li>Tốc độ: 1 Gbps – 100 Gbps+</li>
+      </ul>
+      <div class="example">Kết nối giữa các tầng trong tòa nhà hoặc giữa các tòa nhà → dùng cáp quang MMF. Đường truyền Internet quốc tế → cáp quang SMF dưới biển.</div>
+
+      <hr class="divider">
+
+      <p><strong style="color:var(--accent2);">D. Kết nối không dây (Wireless)</strong></p>
+      <ul>
+        <li><strong>Wi-Fi (IEEE 802.11):</strong> Sóng radio 2.4 GHz / 5 GHz, phạm vi ~100m trong nhà</li>
+        <li><strong>Bluetooth:</strong> Sóng radio tầm ngắn (&lt;10m), tốc độ thấp</li>
+        <li><strong>Hồng ngoại (Infrared):</strong> Tia hồng ngoại, cần tầm nhìn thẳng, dùng điều khiển TV</li>
+        <li><strong>Vi ba (Microwave):</strong> Kết nối điểm-điểm khoảng cách xa, cần tầm nhìn thẳng</li>
+        <li><strong>Vệ tinh (Satellite):</strong> Phủ sóng toàn cầu, độ trễ cao (~600ms)</li>
+      </ul>
+
+      <table class="tbl">
+        <tr><th>Loại cáp</th><th>Ưu điểm</th><th>Nhược điểm</th></tr>
+        <tr><td>UTP</td><td>Rẻ, dễ lắp, linh hoạt</td><td>Dễ nhiễu, khoảng cách ngắn (100m)</td></tr>
+        <tr><td>Cáp quang</td><td>Tốc độ cao, khoảng cách xa, không nhiễu</td><td>Đắt, khó lắp đặt, dễ gãy</td></tr>
+        <tr><td>Không dây</td><td>Không cần dây, linh hoạt</td><td>Bảo mật kém hơn, nhiễu, băng thông thấp hơn</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 4 ===== -->
+<div class="topic" id="t4">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">04</div>
+    <div class="topic-title">Phương thức truy nhập đường truyền · Cấu trúc Tôpô mạng</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Phương thức truy nhập đường truyền</div>
+      <p>Là cách các thiết bị trong mạng <strong>phối hợp sử dụng chung đường truyền</strong> để tránh xung đột.</p>
+
+      <ul>
+        <li style="margin-bottom:12px;"><strong>CSMA/CD (Carrier Sense Multiple Access / Collision Detection):</strong><br>
+          Dùng trong <strong>Ethernet có dây</strong>. Cơ chế:
+          <ol style="margin-top:6px;">
+            <li>Nghe đường truyền (Carrier Sense) – nếu rảnh → gửi</li>
+            <li>Nếu có xung đột → phát tín hiệu JAM, dừng lại</li>
+            <li>Chờ thời gian ngẫu nhiên rồi thử lại</li>
+          </ol>
+          <div class="example">Hai máy A và B cùng gửi dữ liệu lúc đường truyền rảnh → va chạm → cả 2 dừng, chờ thời gian ngẫu nhiên (A: 10ms, B: 25ms) → A gửi trước.</div>
+        </li>
+        <li style="margin-bottom:12px;"><strong>CSMA/CA (Collision Avoidance):</strong><br>
+          Dùng trong <strong>Wi-Fi (802.11)</strong>. Tránh xung đột bằng cách chờ thêm thời gian ngẫu nhiên (backoff) trước khi gửi, không thể phát hiện xung đột nên phải tránh trước.
+          <div class="example">Wi-Fi: Thiết bị nghe đường truyền, thấy rảnh → chờ thêm khoảng thời gian IFS ngẫu nhiên → mới gửi.</div>
+        </li>
+        <li style="margin-bottom:12px;"><strong>Token Ring (Vòng thẻ bài):</strong><br>
+          Một "thẻ bài" (token) lưu chuyển trong vòng. Máy nào giữ được thẻ mới được phép gửi dữ liệu → không xảy ra xung đột.
+          <div class="example">5 máy trong vòng ring: thẻ bài đi theo thứ tự A→B→C→D→E→A. Máy B muốn gửi → chờ thẻ đến B → gửi → nhả thẻ cho C.</div>
+        </li>
+        <li><strong>TDMA / FDMA / CDMA:</strong> Phân chia thời gian / tần số / mã, dùng trong mạng di động và vệ tinh.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Cấu trúc Tôpô (Topology) mạng</div>
+      <table class="tbl">
+        <tr><th>Tôpô</th><th>Mô tả</th><th>Ưu điểm</th><th>Nhược điểm</th><th>Ứng dụng</th></tr>
+        <tr>
+          <td><strong>Bus</strong></td>
+          <td>Tất cả máy nối vào 1 đường truyền chính (backbone)</td>
+          <td>Đơn giản, ít cáp</td>
+          <td>1 điểm hỏng làm cả mạng tê liệt, khó tìm lỗi</td>
+          <td>Mạng Ethernet cũ (10Base2)</td>
+        </tr>
+        <tr>
+          <td><strong>Ring</strong></td>
+          <td>Các máy nối thành vòng tròn, dữ liệu đi theo 1 chiều</td>
+          <td>Tránh xung đột (token ring), hiệu suất cao</td>
+          <td>1 máy hỏng làm đứt vòng</td>
+          <td>Token Ring IBM, FDDI</td>
+        </tr>
+        <tr>
+          <td><strong>Star (Hình sao)</strong></td>
+          <td>Tất cả máy nối vào thiết bị trung tâm (switch/hub)</td>
+          <td>Dễ quản lý, 1 máy hỏng không ảnh hưởng máy khác</td>
+          <td>Phụ thuộc thiết bị trung tâm</td>
+          <td>Mạng LAN hiện đại phổ biến nhất</td>
+        </tr>
+        <tr>
+          <td><strong>Mesh</strong></td>
+          <td>Mỗi máy nối với nhiều máy khác (full mesh hoặc partial mesh)</td>
+          <td>Độ tin cậy cao, nhiều đường dự phòng</td>
+          <td>Rất nhiều cáp, phức tạp</td>
+          <td>Mạng backbone ISP, Internet</td>
+        </tr>
+        <tr>
+          <td><strong>Tree (Cây phân cấp)</strong></td>
+          <td>Tổ hợp của Star, phân tầng cấp bậc</td>
+          <td>Dễ mở rộng theo phân cấp</td>
+          <td>Phụ thuộc thiết bị gốc</td>
+          <td>Mạng LAN tòa nhà nhiều tầng</td>
+        </tr>
+        <tr>
+          <td><strong>Hybrid</strong></td>
+          <td>Kết hợp nhiều tôpô</td>
+          <td>Linh hoạt</td>
+          <td>Phức tạp</td>
+          <td>Mạng doanh nghiệp lớn</td>
+        </tr>
+      </table>
+      <div class="example">Mạng LAN tại trường FPT Polytechnic: Mỗi phòng học dùng tôpô <strong>Star</strong> (các máy → switch phòng). Các switch phòng → switch tầng → switch lõi tòa nhà → cấu trúc <strong>Tree</strong>. Toàn trường → kết nối Internet qua Router → tôpô <strong>Hybrid</strong>.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 5 ===== -->
+<div class="topic" id="t5">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">05</div>
+    <div class="topic-title">Thiết bị kết nối LAN · Đặc tính chung của Ethernet</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Thiết bị kết nối LAN</div>
+      <ul>
+        <li><strong>NIC (Network Interface Card – Card mạng):</strong> Cắm vào máy tính, tạo kết nối vật lý và xử lý tầng 1–2. Mỗi NIC có địa chỉ MAC duy nhất 48 bit.<br>
+          <div class="example">MAC Address: <code>00:1A:2B:3C:4D:5E</code> – 3 byte đầu là mã nhà sản xuất (OUI), 3 byte sau là serial.</div>
+        </li>
+        <li style="margin-top:10px;"><strong>Hub:</strong> Thiết bị tầng 1, phát tín hiệu ra tất cả cổng. Tất cả máy nối vào hub chia sẻ chung băng thông → dễ đụng độ. Hiện đã lỗi thời.</li>
+        <li style="margin-top:10px;"><strong>Switch (Layer 2):</strong> Học MAC address của từng cổng → chỉ gửi frame đúng cổng đích → không xung đột, băng thông cao hơn. Đây là thiết bị nền tảng của LAN hiện đại.<br>
+          <div class="example">Switch 24 cổng: Máy A (cổng 1) gửi cho Máy B (cổng 5) → Switch chỉ gửi ra cổng 5, 22 cổng còn lại không nhận được frame này.</div>
+        </li>
+        <li style="margin-top:10px;"><strong>Bridge:</strong> Nối 2 đoạn mạng LAN, lọc traffic theo MAC. Switch là bản tiến hóa của Bridge (nhiều cổng hơn).</li>
+        <li style="margin-top:10px;"><strong>Access Point (AP):</strong> Kết nối thiết bị Wi-Fi vào mạng LAN có dây. Hoạt động ở tầng 2.</li>
+        <li style="margin-top:10px;"><strong>Router (Layer 3):</strong> Kết nối LAN với mạng ngoài (Internet hoặc LAN khác). Dùng địa chỉ IP để định tuyến.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Đặc tính chung của Ethernet (IEEE 802.3)</div>
+      <div class="def-box">
+        <strong>Ethernet</strong> là công nghệ mạng LAN có dây phổ biến nhất thế giới, ra đời năm 1973 do Robert Metcalfe phát triển tại Xerox PARC.
+      </div>
+      <ul>
+        <li><strong>Phương thức truy nhập:</strong> CSMA/CD (đã giải thích ở Chủ đề 4)</li>
+        <li><strong>Đơn vị dữ liệu:</strong> Frame (khung dữ liệu)</li>
+        <li><strong>Địa chỉ:</strong> MAC Address 48-bit (6 byte), ví dụ: <code>AA:BB:CC:DD:EE:FF</code></li>
+        <li><strong>Kết nối vật lý:</strong> Cáp UTP RJ-45, hoặc cáp quang, đầu kết nối SFP</li>
+        <li><strong>Chuẩn tốc độ:</strong>
+          <ul>
+            <li>10Base-T: 10 Mbps, cáp UTP Cat3/5</li>
+            <li>100Base-TX (Fast Ethernet): 100 Mbps, cáp UTP Cat5e</li>
+            <li>1000Base-T (Gigabit Ethernet): 1 Gbps, cáp UTP Cat5e/Cat6</li>
+            <li>10GBase-T: 10 Gbps, cáp UTP Cat6A</li>
+          </ul>
+        </li>
+        <li><strong>Cấu trúc Frame Ethernet:</strong>
+          <br><code>[Preamble 8B] [Dest MAC 6B] [Src MAC 6B] [Type 2B] [Data 46-1500B] [FCS 4B]</code>
+        </li>
+        <li><strong>Khoảng cách tối đa:</strong> 100m với cáp UTP (kéo dài bằng Switch/Repeater)</li>
+        <li><strong>Chế độ Full Duplex:</strong> Switch hỗ trợ gửi và nhận đồng thời → loại bỏ CSMA/CD</li>
+      </ul>
+      <div class="note">Trong mạng hiện đại với Switch Full Duplex, CSMA/CD không còn cần thiết vì mỗi cổng switch là 1 collision domain riêng → không có xung đột.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 6 ===== -->
+<div class="topic" id="t6">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">06</div>
+    <div class="topic-title">Thiết kế mạng LAN · Phân đoạn mạng trong LAN</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Thiết kế mạng LAN</div>
+      <p>Thiết kế LAN cần xem xét các yếu tố: số lượng người dùng, phạm vi không gian, yêu cầu băng thông, khả năng mở rộng, bảo mật và ngân sách.</p>
+
+      <p><strong style="color:var(--accent2);">Mô hình phân cấp 3 lớp (Hierarchical Model) – chuẩn của Cisco:</strong></p>
+      <ul>
+        <li><strong>Lớp Access (Truy cập):</strong> Switch kết nối trực tiếp với máy tính người dùng, IP phone, máy in. Thường dùng Switch Layer 2 (ví dụ: Cisco Catalyst 2960).</li>
+        <li><strong>Lớp Distribution (Phân phối):</strong> Tập hợp traffic từ các switch Access, áp dụng policy (VLAN, ACL, QoS). Dùng Switch Layer 3 (ví dụ: Cisco Catalyst 3750).</li>
+        <li><strong>Lớp Core (Lõi):</strong> Chuyển mạch tốc độ cao giữa các Distribution, kết nối ra ngoài (Internet/WAN). Yêu cầu hiệu suất cao, độ trễ thấp.</li>
+      </ul>
+      <div class="example">Tòa nhà 10 tầng: Mỗi tầng có 1 Switch Access (kết nối ~30 PC). Tất cả Switch Access kết nối lên 2 Switch Distribution (tầng kỹ thuật tầng 5 và tầng 10). Hai Distribution kết nối lên 1 Switch Core tại phòng server. Core kết nối ra Router để lên Internet.</div>
+
+      <hr class="divider">
+      <p><strong style="color:var(--accent2);">Nguyên tắc thiết kế LAN tốt:</strong></p>
+      <ul>
+        <li>Dùng mô hình phân cấp (không dùng tôpô phẳng cho mạng lớn)</li>
+        <li>Sử dụng đường dự phòng (redundancy) với giao thức STP để tránh vòng lặp</li>
+        <li>Phân đoạn mạng bằng VLAN để kiểm soát broadcast</li>
+        <li>Cáp từ Access đến Distribution: cáp quang MMF, Access đến PC: UTP Cat6</li>
+        <li>Dự phòng nguồn điện (UPS) cho thiết bị lõi</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Phân đoạn mạng trong LAN</div>
+      <div class="def-box">
+        <strong>Phân đoạn mạng (Network Segmentation)</strong> là chia một mạng lớn thành các phần nhỏ hơn (segment) để <strong>giảm broadcast domain</strong>, tăng hiệu suất và bảo mật.
+      </div>
+      <p><strong>Tại sao cần phân đoạn?</strong></p>
+      <ul>
+        <li>Mạng 200 máy trong 1 segment → mỗi broadcast đến tất cả 200 máy → chiếm băng thông, giảm hiệu suất</li>
+        <li>Khó kiểm soát bảo mật (bộ phận kế toán đi chung với IT)</li>
+        <li>Khó tìm và cô lập sự cố mạng</li>
+      </ul>
+      <p><strong>Các phương pháp phân đoạn:</strong></p>
+      <ul>
+        <li><strong>Bridge/Switch (Layer 2):</strong> Tách collision domain nhưng vẫn chung broadcast domain</li>
+        <li><strong>Router (Layer 3):</strong> Tách cả collision domain lẫn broadcast domain → phân đoạn thực sự</li>
+        <li><strong>VLAN (Virtual LAN):</strong> Phân đoạn logic trên Switch Layer 3 → phân đoạn linh hoạt không phụ thuộc vị trí vật lý</li>
+      </ul>
+      <div class="example">Công ty 150 nhân viên chia thành 3 phòng ban: Kế toán (50 người), IT (30 người), Sales (70 người). Tạo 3 VLAN: VLAN 10 (Kế toán), VLAN 20 (IT), VLAN 30 (Sales). Traffic giữa các VLAN phải qua Router/Layer 3 Switch → Kế toán không thể trực tiếp truy cập máy chủ của IT.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 7 ===== -->
+<div class="topic" id="t7">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">07</div>
+    <div class="topic-title">Mạng LAN quy mô tòa nhà · Mạng LAN ảo (VLAN)</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Xây dựng mạng LAN quy mô tòa nhà</div>
+      <p><strong>Các bước thiết kế:</strong></p>
+      <ol>
+        <li><strong>Khảo sát:</strong> Số tầng, số phòng, số người dùng mỗi tầng, loại ứng dụng (IP Phone, Camera IP...)</li>
+        <li><strong>Chọn tôpô:</strong> Mô hình cây phân cấp (Access – Distribution – Core)</li>
+        <li><strong>Chọn thiết bị:</strong>
+          <ul>
+            <li>Access switch: 24/48 cổng, PoE nếu dùng IP Phone/Camera</li>
+            <li>Distribution switch: Layer 3, hỗ trợ VLAN routing</li>
+            <li>Core switch/Router: tốc độ cao, dự phòng</li>
+          </ul>
+        </li>
+        <li><strong>Đi cáp:</strong> UTP Cat6 từ máy PC đến patch panel → đến switch (tối đa 100m). Cáp quang giữa các tầng (risers).</li>
+        <li><strong>Phòng kỹ thuật (Wiring Closet):</strong> Mỗi tầng có 1 tủ rack chứa patch panel, switch tầng.</li>
+        <li><strong>Phòng server (MDF):</strong> Tầng 1 hoặc tầng kỹ thuật, chứa Core Switch, Router, Firewall, Server.</li>
+        <li><strong>Kết nối Internet:</strong> Router kết nối với ISP qua đường truyền thuê bao (cáp quang FTTH/Leased Line).</li>
+      </ol>
+      <div class="example">Tòa nhà văn phòng 6 tầng, 300 nhân viên: Mỗi tầng 2 switch 48 cổng (tổng 12 switch access). Tất cả → 2 switch distribution tầng 3 và tầng 6 (dự phòng). 2 distribution → 1 core switch ở tầng 1 (phòng server). Core → Firewall → Router → Internet 1Gbps.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Mạng LAN ảo (VLAN – Virtual LAN)</div>
+      <div class="def-box">
+        <strong>VLAN</strong> là kỹ thuật tạo ra các mạng LAN logic riêng biệt trên cùng một hạ tầng vật lý (cùng switch), phân tách broadcast domain theo nhu cầu tổ chức.
+      </div>
+      <p><strong>Cách xây dựng VLAN:</strong></p>
+      <ul>
+        <li><strong>Port-based VLAN:</strong> Gán từng cổng switch vào một VLAN. Cổng 1–8 → VLAN 10, cổng 9–16 → VLAN 20. Đơn giản nhất.</li>
+        <li><strong>MAC-based VLAN:</strong> Gán VLAN theo MAC address của thiết bị → linh hoạt hơn, không phụ thuộc cổng vật lý.</li>
+        <li><strong>Trunk link (802.1Q):</strong> Đường kết nối giữa 2 switch mang traffic của nhiều VLAN. Mỗi frame được gắn thêm VLAN tag (4 byte) để phân biệt.</li>
+        <li><strong>Inter-VLAN routing:</strong> Router hoặc Switch Layer 3 định tuyến giữa các VLAN.</li>
+      </ul>
+      <p><strong>Ưu điểm VLAN:</strong></p>
+      <ul>
+        <li><span class="tag green">✓</span> Giảm broadcast domain → giảm tải mạng, tăng hiệu suất</li>
+        <li><span class="tag green">✓</span> Tăng bảo mật: các phòng ban bị cách ly logic</li>
+        <li><span class="tag green">✓</span> Linh hoạt: di chuyển người dùng không cần đi lại cáp, chỉ cần cấu hình lại switch</li>
+        <li><span class="tag green">✓</span> Tiết kiệm chi phí: chia sẻ hạ tầng vật lý</li>
+      </ul>
+      <p><strong>Nhược điểm VLAN:</strong></p>
+      <ul>
+        <li><span class="tag red">✗</span> Cần switch hỗ trợ VLAN (có giá cao hơn hub thông thường)</li>
+        <li><span class="tag red">✗</span> Cần Router hoặc Switch L3 để kết nối giữa các VLAN → tăng chi phí và độ phức tạp</li>
+        <li><span class="tag red">✗</span> Quản lý phức tạp hơn, cần kỹ năng cấu hình</li>
+        <li><span class="tag red">✗</span> Nguy cơ VLAN Hopping nếu cấu hình sai</li>
+      </ul>
+      <div class="example">Trường đại học: VLAN 10 – Sinh viên (chỉ truy cập Internet, không vào mạng nội bộ giảng viên). VLAN 20 – Giảng viên (truy cập hệ thống quản lý điểm, phòng thi). VLAN 30 – Quản lý (truy cập tất cả). Cùng 1 switch vật lý nhưng hoàn toàn tách biệt.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 8 ===== -->
+<div class="topic" id="t8">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">08</div>
+    <div class="topic-title">Chức năng bộ định tuyến (Router) · Giao tiếp Router Cisco</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Chức năng của bộ định tuyến (Router)</div>
+      <div class="def-box">
+        <strong>Router</strong> là thiết bị hoạt động ở <strong>Tầng 3 (Network Layer)</strong> của mô hình OSI. Chức năng chính là <strong>định tuyến gói tin (packet)</strong> từ mạng này sang mạng khác dựa trên địa chỉ IP.
+      </div>
+      <p><strong>Tham chiếu mô hình OSI:</strong></p>
+      <ul>
+        <li>Tầng 1 (Physical): Router nhận tín hiệu điện/quang qua các interface vật lý</li>
+        <li>Tầng 2 (Data Link): Router đọc frame, bỏ header frame cũ và đóng gói frame mới phù hợp với mạng đích</li>
+        <li>Tầng 3 (Network): Router đọc địa chỉ IP đích, tra bảng định tuyến (routing table), chọn đường đi tối ưu</li>
+      </ul>
+      <p><strong>Các chức năng chính:</strong></p>
+      <ul>
+        <li><strong>Định tuyến (Routing):</strong> Chọn đường đi tốt nhất cho gói tin qua bảng định tuyến (routing table). Dùng giao thức định tuyến: RIP, OSPF, EIGRP, BGP.</li>
+        <li><strong>Chuyển tiếp gói tin (Forwarding):</strong> Nhận gói tin ở một interface, gửi ra interface phù hợp.</li>
+        <li><strong>Phân tách broadcast domain:</strong> Router không cho broadcast qua → mỗi mạng kết nối với router là 1 broadcast domain.</li>
+        <li><strong>NAT (Network Address Translation):</strong> Dịch địa chỉ IP private ↔ IP public để nhiều máy dùng chung 1 IP public.</li>
+        <li><strong>Firewall cơ bản / ACL:</strong> Lọc gói tin theo Access Control List.</li>
+        <li><strong>DHCP Server:</strong> Cấp phát IP tự động cho các thiết bị trong mạng.</li>
+        <li><strong>WAN connectivity:</strong> Kết nối ra các mạng diện rộng qua các giao diện WAN (Serial, ADSL, Fiber...).</li>
+      </ul>
+      <div class="example">Router nhà bạn: Nhận địa chỉ IP public từ ISP (ví dụ: 14.161.x.x), phân phối IP private (192.168.1.x) cho điện thoại, laptop qua DHCP, dịch địa chỉ qua NAT khi thiết bị truy cập Internet.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Giao tiếp của Router Cisco · Các module thường gặp</div>
+      <p><strong>Các loại giao tiếp (Interface) của Router Cisco:</strong></p>
+      <table class="tbl">
+        <tr><th>Interface</th><th>Mô tả</th><th>Ví dụ</th></tr>
+        <tr><td><strong>FastEthernet (Fa)</strong></td><td>Cổng Ethernet 100 Mbps kết nối LAN</td><td><code>FastEthernet 0/0</code> – kết nối switch LAN</td></tr>
+        <tr><td><strong>GigabitEthernet (Gi)</strong></td><td>Cổng Ethernet 1 Gbps</td><td><code>GigabitEthernet 0/0/0</code></td></tr>
+        <tr><td><strong>Serial (S)</strong></td><td>Kết nối WAN (T1/E1, Frame Relay, HDLC, PPP)</td><td><code>Serial 0/0/0</code> – kết nối ISP qua leased line</td></tr>
+        <tr><td><strong>Console</strong></td><td>Cổng quản lý cục bộ (RJ-45 rollover cable)</td><td>Dùng để cấu hình lần đầu hoặc khôi phục thiết bị</td></tr>
+        <tr><td><strong>AUX</strong></td><td>Cổng phụ trợ (auxiliary) dùng modem quay số để quản lý từ xa</td><td>Backup management khi mạng chính down</td></tr>
+        <tr><td><strong>Loopback</strong></td><td>Interface ảo, luôn up, dùng cho định tuyến và quản lý</td><td><code>Loopback 0</code> – địa chỉ quản lý router</td></tr>
+      </table>
+      <p><strong>Các module (WIC – WAN Interface Card) thường gặp:</strong></p>
+      <ul>
+        <li><strong>WIC-1T / WIC-2T:</strong> 1 hoặc 2 cổng Serial T1/E1 → kết nối WAN leased line</li>
+        <li><strong>WIC-1ADSL:</strong> Cổng ADSL → kết nối Internet qua đường điện thoại</li>
+        <li><strong>WIC-1SHDSL:</strong> Cổng SHDSL tốc độ cao</li>
+        <li><strong>NM-4E:</strong> Network Module 4 cổng Ethernet</li>
+        <li><strong>NM-1FE-TX:</strong> Module FastEthernet</li>
+        <li><strong>AIM (Advanced Integration Module):</strong> Module mã hóa phần cứng cho VPN</li>
+      </ul>
+      <div class="example">Router Cisco 1941 trong văn phòng nhỏ: 2 cổng GigabitEthernet sẵn có (1 nối LAN, 1 nối Firewall), cắm thêm module WIC-1ADSL để kết nối ADSL backup, module AIM-VPN cho đường VPN với chi nhánh.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 9 ===== -->
+<div class="topic" id="t9">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">09</div>
+    <div class="topic-title">Dịch vụ truy cập từ xa · Phương thức xác thực</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Dịch vụ truy cập từ xa (Remote Access)</div>
+      <div class="def-box">
+        <strong>Truy cập từ xa</strong> cho phép người dùng kết nối vào mạng nội bộ của tổ chức từ bất kỳ vị trí địa lý nào qua mạng công cộng (Internet/PSTN).
+      </div>
+      <p><strong>Các loại kết nối truy cập từ xa:</strong></p>
+      <ul>
+        <li><strong>Dial-up:</strong> Kết nối qua đường điện thoại thông thường (PSTN), tốc độ tối đa 56 Kbps. Hiện đã lỗi thời.</li>
+        <li><strong>ISDN (Integrated Services Digital Network):</strong> Đường số tốc độ 128 Kbps.</li>
+        <li><strong>DSL/ADSL:</strong> Đường thuê bao kỹ thuật số, tốc độ cao hơn, dùng đường điện thoại hiện có.</li>
+        <li><strong>Cáp quang (FTTH):</strong> Kết nối tốc độ cao từ nhà đến nhà cung cấp dịch vụ.</li>
+        <li><strong>VPN qua Internet:</strong> Kết nối an toàn qua Internet bằng mã hóa. Phổ biến nhất hiện nay.</li>
+        <li><strong>4G/5G:</strong> Kết nối không dây băng rộng di động.</li>
+      </ul>
+      <p><strong>Các giao thức truy cập từ xa:</strong></p>
+      <ul>
+        <li><strong>PPP (Point-to-Point Protocol):</strong> Giao thức kết nối điểm-điểm, hỗ trợ xác thực (PAP, CHAP), nén dữ liệu, phát hiện lỗi. Dùng trên kết nối Dial-up, ISDN, leased line.</li>
+        <li><strong>SLIP (Serial Line Internet Protocol):</strong> Giao thức cũ, đơn giản hơn PPP, không hỗ trợ xác thực.</li>
+        <li><strong>RDP (Remote Desktop Protocol):</strong> Microsoft, cho phép điều khiển máy tính từ xa qua giao diện đồ họa. Cổng mặc định: 3389.</li>
+        <li><strong>SSH (Secure Shell):</strong> Quản lý thiết bị từ xa qua dòng lệnh, mã hóa toàn bộ. Cổng 22.</li>
+        <li><strong>Telnet:</strong> Quản lý dòng lệnh từ xa nhưng không mã hóa → không an toàn. Cổng 23.</li>
+        <li><strong>SSL/TLS VPN:</strong> Truy cập từ xa qua trình duyệt web, không cần cài client đặc biệt.</li>
+      </ul>
+      <div class="example">Nhân viên làm việc tại nhà: Mở phần mềm Cisco AnyConnect → kết nối VPN SSL đến gateway công ty → xác thực bằng username/password + OTP → truy cập hệ thống nội bộ như đang ngồi trong văn phòng.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Phương thức xác thực kết nối truy cập từ xa</div>
+      <table class="tbl">
+        <tr><th>Phương thức</th><th>Mô tả</th><th>Mức độ bảo mật</th></tr>
+        <tr><td><strong>PAP (Password Authentication Protocol)</strong></td><td>Gửi username/password dạng văn bản thuần (plaintext) → rất không an toàn</td><td><span class="tag red">Thấp</span></td></tr>
+        <tr><td><strong>CHAP (Challenge Handshake Authentication Protocol)</strong></td><td>Server gửi challenge ngẫu nhiên → client tính hash MD5 → gửi lại. Không gửi password thật. Xác thực định kỳ trong phiên.</td><td><span class="tag yellow">Trung bình</span></td></tr>
+        <tr><td><strong>MS-CHAP v2</strong></td><td>Phiên bản Microsoft của CHAP, xác thực 2 chiều (cả client và server xác thực nhau)</td><td><span class="tag yellow">Trung bình-Cao</span></td></tr>
+        <tr><td><strong>EAP (Extensible Authentication Protocol)</strong></td><td>Framework mở rộng, hỗ trợ nhiều phương thức: EAP-TLS (chứng chỉ số), EAP-TTLS, PEAP...</td><td><span class="tag green">Cao</span></td></tr>
+        <tr><td><strong>Chứng chỉ số (Digital Certificate)</strong></td><td>Dùng Public Key Infrastructure (PKI), xác thực bằng cặp khóa public/private</td><td><span class="tag green">Rất cao</span></td></tr>
+        <tr><td><strong>OTP (One-Time Password)</strong></td><td>Mật khẩu dùng 1 lần (Google Authenticator, SMS OTP) → xác thực 2 yếu tố (2FA)</td><td><span class="tag green">Cao</span></td></tr>
+      </table>
+      <div class="example">Quy trình CHAP: (1) Server gửi chuỗi challenge ngẫu nhiên "X7k9mP". (2) Client tính MD5("X7k9mP" + password). (3) Client gửi kết quả hash cho server. (4) Server so sánh với hash nó tự tính → xác thực thành công mà không lộ password.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 10 ===== -->
+<div class="topic" id="t10">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">10</div>
+    <div class="topic-title">RADIUS Server · Mạng riêng ảo (VPN)</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. RADIUS Server</div>
+      <div class="def-box">
+        <strong>RADIUS (Remote Authentication Dial-In User Service)</strong> là giao thức AAA tập trung hóa việc: <strong>A</strong>uthentication (Xác thực), <strong>A</strong>uthorization (Phân quyền), <strong>A</strong>ccounting (Ghi nhật ký).
+      </div>
+      <p><strong>Cơ chế hoạt động:</strong></p>
+      <ol>
+        <li>Người dùng kết nối đến NAS (Network Access Server – thiết bị VPN, router, AP)</li>
+        <li>NAS đóng vai <strong>RADIUS Client</strong>, gửi Access-Request đến RADIUS Server (UDP port 1812)</li>
+        <li>RADIUS Server kiểm tra thông tin trong database (Active Directory, LDAP, local database)</li>
+        <li>RADIUS trả về: <strong>Access-Accept</strong> (kèm quyền hạn) hoặc <strong>Access-Reject</strong></li>
+        <li>Ghi log sử dụng qua Accounting (UDP port 1813)</li>
+      </ol>
+      <p><strong>Ưu điểm của RADIUS:</strong></p>
+      <ul>
+        <li>Quản lý tài khoản tập trung → dễ thêm/xóa/thay đổi quyền người dùng</li>
+        <li>Một tài khoản dùng cho nhiều dịch vụ (VPN, Wi-Fi, đăng nhập switch)</li>
+        <li>Ghi log chi tiết để kiểm tra (ai kết nối lúc mấy giờ, dùng bao lâu)</li>
+        <li>Tích hợp 2FA, chứng chỉ số</li>
+      </ul>
+      <div class="example">Công ty 500 nhân viên dùng Wi-Fi WPA2-Enterprise: Laptop nhân viên kết nối → AP gửi thông tin đến RADIUS Server (Windows NPS) → NPS kiểm tra tài khoản trong Active Directory → Cho phép/Từ chối. Khi nhân viên nghỉ việc: chỉ cần vô hiệu hóa tài khoản AD → mất quyền truy cập tất cả.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Mạng riêng ảo (VPN – Virtual Private Network)</div>
+      <div class="def-box">
+        <strong>VPN</strong> là công nghệ tạo ra đường truyền riêng và mã hóa (tunnel) trên hạ tầng mạng công cộng (Internet), cho phép kết nối an toàn như trong mạng nội bộ riêng.
+      </div>
+      <p><strong>Phân loại VPN:</strong></p>
+      <ul>
+        <li><strong>Remote Access VPN:</strong> Người dùng đơn lẻ kết nối vào mạng công ty từ xa. Dùng phần mềm VPN client (Cisco AnyConnect, OpenVPN).</li>
+        <li><strong>Site-to-Site VPN (LAN-to-LAN):</strong> Kết nối 2 mạng LAN của 2 văn phòng/chi nhánh qua Internet. Cấu hình trên Router/Firewall, người dùng không cần làm gì thêm.</li>
+        <li><strong>Intranet VPN:</strong> Kết nối các bộ phận trong cùng công ty.</li>
+        <li><strong>Extranet VPN:</strong> Kết nối với đối tác/khách hàng bên ngoài.</li>
+      </ul>
+      <p><strong>Các giao thức VPN phổ biến:</strong></p>
+      <table class="tbl">
+        <tr><th>Giao thức</th><th>Đặc điểm</th><th>Ứng dụng</th></tr>
+        <tr><td><strong>IPSec</strong></td><td>Mã hóa mạnh, hoạt động tầng 3, phức tạp cấu hình</td><td>Site-to-Site VPN doanh nghiệp</td></tr>
+        <tr><td><strong>SSL/TLS VPN</strong></td><td>Dùng HTTPS (cổng 443), dễ qua Firewall, không cần client đặc biệt</td><td>Remote Access VPN, clientless VPN</td></tr>
+        <tr><td><strong>PPTP</strong></td><td>Đơn giản, tốc độ cao nhưng bảo mật yếu</td><td>Đã lỗi thời, không nên dùng</td></tr>
+        <tr><td><strong>L2TP/IPSec</strong></td><td>L2TP tạo tunnel, IPSec mã hóa → bảo mật tốt</td><td>VPN Windows/iOS/Android</td></tr>
+        <tr><td><strong>WireGuard</strong></td><td>Mới, hiệu suất cao, mã nguồn mở</td><td>VPN hiện đại</td></tr>
+      </table>
+      <div class="example">Công ty có trụ sở TP.HCM và chi nhánh Hà Nội: Cấu hình Site-to-Site IPSec VPN giữa 2 router Cisco → Mạng 192.168.1.0/24 (HCM) và 192.168.2.0/24 (HN) kết nối với nhau an toàn qua Internet → Nhân viên HN truy cập file server HCM như trên mạng nội bộ.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 11 ===== -->
+<div class="topic" id="t11">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">11</div>
+    <div class="topic-title">Lỗ hổng bảo mật · Chính sách bảo mật · Đối tượng tấn công · Proxy</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Lỗ hổng bảo mật (Security Vulnerabilities)</div>
+      <div class="def-box">
+        <strong>Lỗ hổng bảo mật</strong> là điểm yếu trong hệ thống (phần mềm, phần cứng, quy trình, con người) mà kẻ tấn công có thể khai thác để xâm nhập, đánh cắp hoặc phá hoại dữ liệu.
+      </div>
+      <ul>
+        <li><strong>Lỗ hổng phần mềm:</strong> Bug trong code, lỗi overflow bộ nhớ (Buffer Overflow), SQL Injection, XSS.</li>
+        <li><strong>Lỗ hổng cấu hình:</strong> Mật khẩu mặc định, dịch vụ không cần thiết đang chạy, phân quyền sai.</li>
+        <li><strong>Lỗ hổng giao thức:</strong> Giao thức cũ không mã hóa (Telnet, HTTP, FTP).</li>
+        <li><strong>Lỗ hổng con người (Social Engineering):</strong> Lừa đảo nhân viên cung cấp thông tin (phishing).</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Chính sách bảo mật (Security Policy)</div>
+      <div class="def-box">
+        <strong>Chính sách bảo mật</strong> là tập hợp các quy tắc, thủ tục mà tổ chức ban hành để bảo vệ tài sản thông tin.
+      </div>
+      <ul>
+        <li><strong>Chính sách mật khẩu:</strong> Độ dài tối thiểu, phức tạp, thay đổi định kỳ, không dùng lại mật khẩu cũ.</li>
+        <li><strong>Chính sách truy cập:</strong> Ai được truy cập tài nguyên nào, từ thiết bị nào, giờ nào (nguyên tắc Least Privilege).</li>
+        <li><strong>Chính sách sử dụng Internet:</strong> Hạn chế website, ứng dụng được phép dùng trong giờ làm việc.</li>
+        <li><strong>Chính sách sao lưu:</strong> Tần suất, vị trí lưu trữ, kiểm tra khôi phục định kỳ.</li>
+        <li><strong>Chính sách ứng phó sự cố:</strong> Quy trình xử lý khi bị tấn công, ai cần thông báo, cách cô lập sự cố.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Các đối tượng tấn công mạng (Threat Actors)</div>
+      <table class="tbl">
+        <tr><th>Đối tượng</th><th>Đặc điểm</th><th>Mục đích</th></tr>
+        <tr><td><strong>Hacker mũ trắng</strong> (White Hat)</td><td>Tin tặc đạo đức, được thuê để kiểm tra bảo mật</td><td>Phát hiện lỗ hổng, cải thiện bảo mật</td></tr>
+        <tr><td><strong>Hacker mũ đen</strong> (Black Hat)</td><td>Tấn công trái phép</td><td>Đánh cắp dữ liệu, tống tiền, phá hoại</td></tr>
+        <tr><td><strong>Script Kiddies</strong></td><td>Dùng tool có sẵn, ít kỹ năng</td><td>Phá hoại, thể hiện</td></tr>
+        <tr><td><strong>Nhóm APT</strong> (Advanced Persistent Threat)</td><td>Tổ chức cao cấp, tài trợ nhà nước</td><td>Gián điệp, phá hoại hạ tầng trọng yếu</td></tr>
+        <tr><td><strong>Nội gián</strong> (Insider Threat)</td><td>Nhân viên cũ/hiện tại bất mãn</td><td>Đánh cắp dữ liệu, phá hoại từ bên trong</td></tr>
+        <tr><td><strong>Tội phạm mạng có tổ chức</strong></td><td>Nhóm tội phạm chuyên nghiệp</td><td>Ransomware, gian lận tài chính</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">4. Dịch vụ Proxy</div>
+      <div class="def-box">
+        <strong>Proxy Server</strong> là máy chủ trung gian đứng giữa client và Internet. Client gửi yêu cầu đến Proxy, Proxy gửi yêu cầu đến đích thay cho client, nhận kết quả rồi trả lại client.
+      </div>
+      <p><strong>Các loại Proxy:</strong></p>
+      <ul>
+        <li><strong>Forward Proxy:</strong> Thay mặt client truy cập Internet. Giấu IP client, lọc nội dung, cache.</li>
+        <li><strong>Reverse Proxy:</strong> Đứng trước server, nhận request từ Internet, chuyển đến server backend. Dùng cho load balancing, bảo vệ server (Nginx, HAProxy).</li>
+        <li><strong>Transparent Proxy:</strong> Hoạt động mà không cần cấu hình trên client. Thường triển khai tại router/firewall.</li>
+        <li><strong>SOCKS Proxy:</strong> Hoạt động ở tầng 4, hỗ trợ nhiều giao thức (không chỉ HTTP).</li>
+      </ul>
+      <p><strong>Ứng dụng của Proxy trong doanh nghiệp:</strong></p>
+      <ul>
+        <li><span class="tag green">✓</span> Lọc web (Web filtering): Chặn website không phù hợp (mạng xã hội, cờ bạc, phim người lớn)</li>
+        <li><span class="tag green">✓</span> Cache: Lưu cache trang web đã truy cập → tiết kiệm băng thông</li>
+        <li><span class="tag green">✓</span> Ghi log: Theo dõi nhân viên truy cập website nào</li>
+        <li><span class="tag green">✓</span> Ẩn IP nội bộ: Bên ngoài chỉ thấy IP của Proxy</li>
+        <li><span class="tag green">✓</span> SSL Inspection: Giải mã HTTPS để kiểm tra nội dung độc hại</li>
+      </ul>
+      <div class="example">Trường học triển khai Squid Proxy: Học sinh truy cập Facebook.com → Request đến Squid Proxy → Proxy kiểm tra danh sách cấm → Block, trả về trang thông báo "Nội dung bị hạn chế". Website học tập như Wikipedia → Proxy cho phép, cache lại → Lần sau tải nhanh hơn.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 12 ===== -->
+<div class="topic" id="t12">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">12</div>
+    <div class="topic-title">Phân loại lỗ hổng bảo mật · Triển khai Proxy</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Phân loại lỗ hổng bảo mật</div>
+      <p><strong>Theo mức độ nguy hiểm (phân loại CVSS):</strong></p>
+      <ul>
+        <li><strong>Loại A (Nghiêm trọng – Critical, CVSS 9.0–10):</strong> Cho phép tấn công từ xa không cần xác thực, kiểm soát hoàn toàn hệ thống. <em>Ví dụ: Log4Shell (CVE-2021-44228), EternalBlue (WannaCry)</em></li>
+        <li><strong>Loại B (Cao – High, CVSS 7.0–8.9):</strong> Ảnh hưởng nghiêm trọng, thường cần một số điều kiện. <em>Ví dụ: SQL Injection cho phép đọc toàn bộ database</em></li>
+        <li><strong>Loại C (Trung bình – Medium, CVSS 4.0–6.9):</strong> Ảnh hưởng hạn chế. <em>Ví dụ: XSS stored lấy cookie người dùng</em></li>
+        <li><strong>Loại D (Thấp – Low, CVSS 0.1–3.9):</strong> Tác động nhỏ, khó khai thác.</li>
+      </ul>
+      <p><strong>Theo nguồn gốc:</strong></p>
+      <ul>
+        <li><strong>Lỗ hổng phần mềm (Software Vulnerability):</strong> Buffer Overflow, SQL Injection, XSS, Path Traversal, Command Injection</li>
+        <li><strong>Lỗ hổng cấu hình (Misconfiguration):</strong> Mật khẩu mặc định, dịch vụ thừa đang chạy, quyền thư mục sai, open redirect</li>
+        <li><strong>Lỗ hổng giao thức (Protocol Vulnerability):</strong> Giao thức không mã hóa, man-in-the-middle với HTTP, ARP Spoofing</li>
+        <li><strong>Lỗ hổng vật lý (Physical Vulnerability):</strong> Truy cập vật lý không được kiểm soát, thiết bị bị đánh cắp</li>
+        <li><strong>Lỗ hổng con người:</strong> Phishing, kỹ thuật xã hội, nhân viên không được đào tạo</li>
+      </ul>
+      <div class="example">SQL Injection: Form đăng nhập website nhận username. Hacker nhập: <code>' OR '1'='1</code> → Query trở thành: <code>SELECT * FROM users WHERE username='' OR '1'='1'</code> → Điều kiện luôn đúng → Đăng nhập thành công không cần mật khẩu.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Triển khai dịch vụ Proxy (Squid Proxy)</div>
+      <p><strong>Squid</strong> là phần mềm Proxy mã nguồn mở phổ biến trên Linux.</p>
+      <p><strong>Mô hình triển khai điển hình:</strong></p>
+      <p>Internet → Router/Firewall → Proxy Server (Squid) → Switch → Máy người dùng</p>
+      <p><strong>Cấu hình cơ bản Squid (<code>/etc/squid/squid.conf</code>):</strong></p>
+      <ul>
+        <li><code>http_port 3128</code> – Cổng lắng nghe</li>
+        <li><code>cache_mem 256 MB</code> – Bộ nhớ cache</li>
+        <li><code>cache_dir ufs /var/spool/squid 10000 16 256</code> – Thư mục cache disk</li>
+        <li>ACL để chặn website: <code>acl blocked_sites dstdomain .facebook.com</code></li>
+        <li><code>http_access deny blocked_sites</code> – Áp dụng rule chặn</li>
+        <li><code>http_access allow localnet</code> – Cho phép mạng nội bộ</li>
+      </ul>
+      <p><strong>Cấu hình client:</strong></p>
+      <ul>
+        <li>Thủ công: Vào Settings trình duyệt → Proxy → nhập IP Proxy server và port 3128</li>
+        <li>Tự động qua GPO (Group Policy): Đẩy cấu hình proxy đến tất cả máy trong domain</li>
+        <li>Transparent Proxy: Cấu hình tại Router redirect traffic port 80 về Proxy → không cần cấu hình client</li>
+      </ul>
+      <p><strong>Giám sát và báo cáo:</strong> Dùng SquidAnalyzer hoặc SARG để phân tích log → biết ai truy cập gì, tốn bao nhiêu băng thông.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 13 ===== -->
+<div class="topic" id="t13">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">13</div>
+    <div class="topic-title">Các mức bảo vệ an toàn mạng · Phương thức tấn công phổ biến</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Các mức bảo vệ an toàn mạng</div>
+      <p>Mô hình bảo mật theo chiều sâu (<strong>Defense in Depth</strong>) – nhiều lớp bảo vệ chồng nhau:</p>
+      <ol>
+        <li><strong>Lớp vật lý (Physical Security):</strong> Khóa phòng server, camera giám sát, bảo vệ truy cập vật lý. <em>Ví dụ: Chỉ IT mới có thẻ vào phòng server.</em></li>
+        <li><strong>Lớp mạng (Network Security):</strong> Firewall, IDS/IPS, phân đoạn mạng (VLAN), VPN. <em>Ví dụ: Firewall chặn kết nối từ Internet vào trực tiếp server DB.</em></li>
+        <li><strong>Lớp máy chủ (Host Security):</strong> Antivirus, Host-based IDS, vá lỗi hệ điều hành, tắt dịch vụ không cần. <em>Ví dụ: Windows Server cập nhật bản vá hàng tháng (Patch Tuesday).</em></li>
+        <li><strong>Lớp ứng dụng (Application Security):</strong> Lập trình an toàn, kiểm thử bảo mật (penetration testing), WAF (Web Application Firewall). <em>Ví dụ: Dùng parameterized query thay string concatenation để tránh SQL Injection.</em></li>
+        <li><strong>Lớp dữ liệu (Data Security):</strong> Mã hóa dữ liệu lưu trữ và truyền tải, DLP (Data Loss Prevention), backup định kỳ. <em>Ví dụ: Mã hóa laptop bằng BitLocker – mất laptop cũng không đọc được dữ liệu.</em></li>
+        <li><strong>Lớp người dùng (User Security):</strong> Đào tạo nhận thức bảo mật, chính sách mật khẩu, xác thực đa yếu tố (MFA). <em>Ví dụ: Huấn luyện nhân viên nhận biết email phishing.</em></li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Phương thức tấn công mạng phổ biến</div>
+      <table class="tbl">
+        <tr><th>Loại tấn công</th><th>Mô tả</th><th>Ví dụ cụ thể</th><th>Phòng chống</th></tr>
+        <tr>
+          <td><strong>DoS/DDoS</strong></td>
+          <td>Gửi lượng lớn traffic làm hệ thống quá tải, không phục vụ được người dùng hợp lệ</td>
+          <td>Botnet 10,000 máy gửi request đến web server mỗi giây → server down</td>
+          <td>Cloudflare DDoS protection, rate limiting, CDN</td>
+        </tr>
+        <tr>
+          <td><strong>Man-in-the-Middle (MITM)</strong></td>
+          <td>Kẻ tấn công chen vào giữa 2 bên giao tiếp, nghe lén và/hoặc sửa dữ liệu</td>
+          <td>ARP Spoofing trong LAN: hacker giả mạo ARP → traffic đi qua máy hacker</td>
+          <td>HTTPS, VPN, Dynamic ARP Inspection trên switch</td>
+        </tr>
+        <tr>
+          <td><strong>Phishing</strong></td>
+          <td>Email/website giả mạo đánh lừa người dùng tiết lộ thông tin</td>
+          <td>Email giả mạo ngân hàng yêu cầu xác nhận OTP → lấy mật khẩu</td>
+          <td>Đào tạo nhân viên, email filtering, 2FA</td>
+        </tr>
+        <tr>
+          <td><strong>Ransomware</strong></td>
+          <td>Mã hóa dữ liệu nạn nhân, đòi tiền chuộc để giải mã</td>
+          <td>WannaCry 2017: mã hóa máy tính bệnh viện, yêu cầu Bitcoin</td>
+          <td>Backup offline, cập nhật hệ điều hành, không mở file đính kèm lạ</td>
+        </tr>
+        <tr>
+          <td><strong>SQL Injection</strong></td>
+          <td>Chèn câu lệnh SQL vào input để truy cập/xóa database trái phép</td>
+          <td><code>' OR 1=1 --</code> trong form đăng nhập</td>
+          <td>Parameterized query, WAF, validate input</td>
+        </tr>
+        <tr>
+          <td><strong>Brute Force</strong></td>
+          <td>Thử tất cả tổ hợp mật khẩu có thể</td>
+          <td>Công cụ Hydra thử 10,000 mật khẩu/giây vào SSH</td>
+          <td>Giới hạn số lần thử, lockout, mật khẩu phức tạp, 2FA</td>
+        </tr>
+        <tr>
+          <td><strong>Social Engineering</strong></td>
+          <td>Lừa đảo tâm lý con người để lấy thông tin/quyền truy cập</td>
+          <td>Giả nhân viên IT gọi điện xin mật khẩu để "hỗ trợ kỹ thuật"</td>
+          <td>Đào tạo nhân thức, quy trình xác minh danh tính</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 14 ===== -->
+<div class="topic" id="t14">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">14</div>
+    <div class="topic-title">Firewall – Khái niệm & Chức năng · Thiết lập chính sách bảo mật</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Khái niệm Firewall</div>
+      <div class="def-box">
+        <strong>Firewall (Tường lửa)</strong> là hệ thống bảo mật (phần cứng hoặc phần mềm) kiểm soát luồng traffic mạng dựa trên tập hợp các quy tắc (rules/policies), cho phép hoặc từ chối kết nối để bảo vệ mạng nội bộ khỏi các mối đe dọa từ bên ngoài.
+      </div>
+      <p>Firewall thường đặt tại ranh giới giữa mạng nội bộ (trusted) và mạng ngoài (untrusted – Internet).</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Các chức năng cơ bản của Firewall</div>
+      <ul>
+        <li><strong>Lọc gói tin (Packet Filtering):</strong> Kiểm tra header gói tin (IP nguồn/đích, port, giao thức) và cho phép/từ chối theo rules. Đây là chức năng cơ bản nhất.</li>
+        <li><strong>Stateful Inspection:</strong> Theo dõi trạng thái kết nối (connection state). Chỉ cho phép traffic thuộc về kết nối đã được thiết lập hợp lệ.</li>
+        <li><strong>NAT (Network Address Translation):</strong> Dịch địa chỉ IP private của mạng nội bộ sang IP public khi ra Internet và ngược lại.</li>
+        <li><strong>VPN Gateway:</strong> Nhiều firewall tích hợp chức năng VPN để nhân viên kết nối từ xa an toàn.</li>
+        <li><strong>Deep Packet Inspection (DPI):</strong> Phân tích nội dung payload của gói tin (không chỉ header), phát hiện malware, ứng dụng.</li>
+        <li><strong>IDS/IPS tích hợp:</strong> Phát hiện (IDS) và ngăn chặn (IPS) các cuộc tấn công theo signature.</li>
+        <li><strong>Logging và Monitoring:</strong> Ghi nhật ký tất cả traffic để phân tích sau.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Thiết lập chính sách bảo mật hệ thống</div>
+      <p><strong>Nguyên tắc "Default Deny" (Mặc định từ chối):</strong> Chặn tất cả traffic, sau đó mở cụ thể những gì cần thiết. Đây là nguyên tắc vàng trong bảo mật.</p>
+      <p><strong>Các bước xây dựng chính sách Firewall:</strong></p>
+      <ol>
+        <li><strong>Xác định vùng mạng (Zones):</strong>
+          <ul>
+            <li>Outside (Internet) – Không tin cậy</li>
+            <li>DMZ (Demilitarized Zone) – Vùng trung gian chứa server công khai (Web, Mail, DNS)</li>
+            <li>Inside (LAN) – Mạng nội bộ tin cậy</li>
+          </ul>
+        </li>
+        <li><strong>Xác định luồng traffic hợp lệ:</strong> Dịch vụ nào cần mở, từ đâu đến đâu, cổng nào.</li>
+        <li><strong>Viết rules (ACL):</strong>
+          <ul>
+            <li>Permit HTTP/HTTPS (80/443) từ Internet đến Web Server trong DMZ</li>
+            <li>Permit Email (25/465/993) từ Internet đến Mail Server trong DMZ</li>
+            <li>Deny tất cả từ Internet vào LAN trực tiếp</li>
+            <li>Permit LAN ra Internet (HTTP, HTTPS)</li>
+            <li>Deny tất cả còn lại</li>
+          </ul>
+        </li>
+        <li><strong>Kiểm tra và tối ưu rules:</strong> Kiểm tra không có conflict, rule nào không dùng → xóa bỏ.</li>
+        <li><strong>Giám sát và cập nhật:</strong> Review rules định kỳ khi có thay đổi dịch vụ hoặc xuất hiện mối đe dọa mới.</li>
+      </ol>
+      <div class="example">Công ty E-commerce: Web server (IP 10.0.1.10) trong DMZ phục vụ khách hàng. Rule Firewall: PERMIT TCP any → 10.0.1.10 port 443 (HTTPS) | PERMIT TCP any → 10.0.1.10 port 80 (HTTP) | DENY any → 10.0.0.0/24 (mạng nội bộ) | PERMIT TCP 10.0.0.0/24 → any port 443,80 (nhân viên duyệt web).</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 15 ===== -->
+<div class="topic" id="t15">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">15</div>
+    <div class="topic-title">Phân loại Firewall · Điểm yếu của hệ thống</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Phân loại Firewall</div>
+      <table class="tbl">
+        <tr><th>Loại</th><th>Cách hoạt động</th><th>Ưu điểm</th><th>Nhược điểm</th><th>Ví dụ</th></tr>
+        <tr>
+          <td><strong>Packet Filter Firewall</strong></td>
+          <td>Kiểm tra header gói tin (IP, port, protocol), quyết định theo ACL. Hoạt động tầng 3–4.</td>
+          <td>Nhanh, ít tải CPU, đơn giản</td>
+          <td>Không biết trạng thái kết nối, dễ bị spoofing, không hiểu ứng dụng</td>
+          <td>Router ACL, iptables Linux</td>
+        </tr>
+        <tr>
+          <td><strong>Stateful Firewall</strong></td>
+          <td>Theo dõi bảng trạng thái kết nối (connection table). Chỉ cho phép packet thuộc kết nối hợp lệ.</td>
+          <td>Bảo mật hơn packet filter, hiểu ngữ cảnh kết nối</td>
+          <td>Tốn tài nguyên hơn, bảng state có thể bị tấn công SYN Flood</td>
+          <td>Cisco ASA, pfSense, Windows Firewall</td>
+        </tr>
+        <tr>
+          <td><strong>Application Layer Firewall (Proxy Firewall)</strong></td>
+          <td>Phân tích đến tầng 7 (Application), hiểu giao thức HTTP, FTP, DNS. Tạo kết nối mới thay cho client.</td>
+          <td>Bảo mật cao, lọc theo nội dung, có thể log chi tiết</td>
+          <td>Chậm hơn, chi phí cao hơn</td>
+          <td>Squid, BlueCoat, Zscaler</td>
+        </tr>
+        <tr>
+          <td><strong>Next-Generation Firewall (NGFW)</strong></td>
+          <td>Kết hợp Stateful + DPI + IPS + App Awareness + User Identity. Kiểm soát theo ứng dụng và người dùng.</td>
+          <td>Toàn diện nhất, nhận biết ứng dụng (Facebook, YouTube...), user-based policy</td>
+          <td>Đắt tiền, cần chuyên gia vận hành</td>
+          <td>Palo Alto Networks, Fortinet FortiGate, Cisco Firepower</td>
+        </tr>
+        <tr>
+          <td><strong>WAF (Web Application Firewall)</strong></td>
+          <td>Chuyên bảo vệ ứng dụng web, lọc HTTP/HTTPS, phát hiện SQL Injection, XSS, CSRF...</td>
+          <td>Bảo vệ ứng dụng web toàn diện</td>
+          <td>Chỉ bảo vệ web, không thay thế được Firewall mạng</td>
+          <td>AWS WAF, Cloudflare WAF, ModSecurity</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Điểm yếu của hệ thống bảo mật</div>
+      <p><strong>Điểm yếu về kỹ thuật:</strong></p>
+      <ul>
+        <li>Phần mềm chưa được vá lỗi (unpatched software) – đây là nguyên nhân phổ biến nhất</li>
+        <li>Mật khẩu yếu hoặc mật khẩu mặc định (admin/admin, admin/1234)</li>
+        <li>Cấu hình sai: cổng dịch vụ không cần thiết mở ra ngoài</li>
+        <li>Không có mã hóa trên đường truyền nhạy cảm (dùng HTTP thay HTTPS)</li>
+        <li>Không phân quyền đúng nguyên tắc Least Privilege</li>
+        <li>Thiếu giám sát và logging → không phát hiện được tấn công</li>
+        <li>Firewall rules quá lỏng lẻo (permit any any)</li>
+      </ul>
+      <p><strong>Điểm yếu về con người và quy trình:</strong></p>
+      <ul>
+        <li>Nhân viên thiếu nhận thức bảo mật (click link phishing)</li>
+        <li>Không có chính sách bảo mật rõ ràng hoặc không tuân thủ</li>
+        <li>Không có kế hoạch ứng phó sự cố (incident response plan)</li>
+        <li>Backup không đầy đủ hoặc không kiểm tra khôi phục</li>
+        <li>Phân quyền không hợp lý (nhân viên có quyền admin)</li>
+        <li>Chia sẻ tài khoản (nhiều người dùng chung 1 username/password)</li>
+      </ul>
+      <div class="note">Firewall không phải giải pháp vạn năng: Firewall không thể ngăn tấn công từ bên trong (insider threat), không thể chặn tấn công qua kênh được phép (HTTPS đến web server). Cần kết hợp nhiều lớp bảo vệ.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 16 ===== -->
+<div class="topic" id="t16">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">16</div>
+    <div class="topic-title">Cơ chế hoạt động của Hub · Thành phần cấu tạo Router</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Cơ chế hoạt động của Hub</div>
+      <div class="def-box">
+        <strong>Hub</strong> là thiết bị mạng hoạt động ở <strong>Tầng 1 (Physical Layer)</strong> của mô hình OSI. Hub là thiết bị "ngu" (dumb device) – không có khả năng xử lý địa chỉ hay logic.
+      </div>
+      <p><strong>Nguyên lý hoạt động:</strong></p>
+      <ol>
+        <li>Khi nhận tín hiệu điện từ một cổng bất kỳ</li>
+        <li>Hub <strong>khuếch đại</strong> tín hiệu đó</li>
+        <li>Hub <strong>phát lại (broadcast)</strong> tín hiệu ra <strong>TẤT CẢ</strong> các cổng còn lại</li>
+        <li>Mọi thiết bị đều nhận được frame, thiết bị sẽ tự kiểm tra MAC address đích, nếu không phải của mình thì bỏ qua</li>
+      </ol>
+      <p><strong>Hệ quả:</strong></p>
+      <ul>
+        <li>Tất cả cổng của hub thuộc cùng <strong>1 collision domain</strong> và <strong>1 broadcast domain</strong></li>
+        <li>Nếu 2 thiết bị gửi cùng lúc → <strong>xung đột (collision)</strong> → phải dùng CSMA/CD</li>
+        <li>Băng thông chia sẻ: Hub 10 Mbps, có 8 máy kết nối → mỗi máy chỉ có ~1.25 Mbps thực tế</li>
+        <li>Kẻ tấn công cắm vào hub có thể nghe lén traffic của tất cả máy (dùng Wireshark)</li>
+      </ul>
+      <div class="example">Hub 4 cổng: Máy A gửi file cho máy B. Hub phát tín hiệu ra cổng B, C, D. Máy C và D nhận được frame nhưng thấy MAC đích không phải mình → bỏ qua. Nếu máy C cũng đang gửi đồng thời → xung đột → cả A và C phải dừng và thử lại.</div>
+      <div class="note">Hub hiện nay đã bị Switch thay thế hoàn toàn trong mạng hiện đại. Hub chỉ còn thấy trong tài liệu lý thuyết hoặc mạng rất cũ.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Các thành phần cấu tạo của Router</div>
+      <table class="tbl">
+        <tr><th>Thành phần</th><th>Tương đương máy tính</th><th>Chức năng</th></tr>
+        <tr>
+          <td><strong>CPU (Processor)</strong></td>
+          <td>CPU máy tính</td>
+          <td>Xử lý giao thức định tuyến, quản lý routing table, xử lý packet phức tạp (NAT, QoS, crypto)</td>
+        </tr>
+        <tr>
+          <td><strong>RAM (Random Access Memory)</strong></td>
+          <td>RAM máy tính</td>
+          <td>Lưu running config, routing table, ARP table, gói tin đang xử lý. Mất khi tắt nguồn.</td>
+        </tr>
+        <tr>
+          <td><strong>NVRAM (Non-Volatile RAM)</strong></td>
+          <td>CMOS/BIOS</td>
+          <td>Lưu startup config (cấu hình khởi động). Không mất khi tắt nguồn.</td>
+        </tr>
+        <tr>
+          <td><strong>Flash Memory</strong></td>
+          <td>Ổ SSD/HDD</td>
+          <td>Lưu hệ điều hành IOS (Internetwork Operating System). Không mất khi tắt nguồn.</td>
+        </tr>
+        <tr>
+          <td><strong>ROM (Read-Only Memory)</strong></td>
+          <td>BIOS chip</td>
+          <td>Lưu chương trình Bootstrap, POST (Power-On Self Test), ROM Monitor. Không thể xóa.</td>
+        </tr>
+        <tr>
+          <td><strong>Interfaces (Giao tiếp)</strong></td>
+          <td>Card mạng</td>
+          <td>Cổng vật lý kết nối mạng: Ethernet (LAN), Serial (WAN), Console, AUX</td>
+        </tr>
+        <tr>
+          <td><strong>Bus hệ thống</strong></td>
+          <td>Motherboard bus</td>
+          <td>Kết nối CPU với RAM, flash, interfaces</td>
+        </tr>
+      </table>
+      <p><strong>Quy trình khởi động Router Cisco:</strong></p>
+      <ol>
+        <li>POST (Power-On Self Test) – kiểm tra phần cứng từ ROM</li>
+        <li>Load Bootstrap từ ROM → nạp IOS từ Flash vào RAM</li>
+        <li>Load startup-config từ NVRAM vào RAM (thành running-config)</li>
+        <li>Router hoạt động bình thường</li>
+      </ol>
+      <div class="example">Khi Router Cisco bị mất cấu hình (không có startup-config trong NVRAM) → khởi động vào chế độ Setup Dialog hỏi cấu hình ban đầu. Kỹ thuật viên kết nối qua cổng Console bằng cáp rollover để cấu hình lại.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 17 ===== -->
+<div class="topic" id="t17">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">17</div>
+    <div class="topic-title">Cơ chế hoạt động của Switch · Địa chỉ Default Gateway</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Cơ chế hoạt động của Switch</div>
+      <div class="def-box">
+        <strong>Switch</strong> là thiết bị mạng hoạt động ở <strong>Tầng 2 (Data Link Layer)</strong> của OSI. Switch là thiết bị "thông minh" – học và ghi nhớ địa chỉ MAC của từng thiết bị trên từng cổng.
+      </div>
+      <p><strong>Cơ chế học địa chỉ MAC (MAC Learning):</strong></p>
+      <ol>
+        <li>Khi nhận frame vào cổng X, switch đọc <strong>MAC address nguồn</strong></li>
+        <li>Switch ghi vào <strong>MAC Address Table (CAM Table)</strong>: MAC nguồn → Cổng X</li>
+        <li>Switch đọc <strong>MAC address đích</strong> trong frame</li>
+        <li>Nếu MAC đích có trong CAM Table → gửi frame ra đúng cổng đó (<strong>Unicast forwarding</strong>)</li>
+        <li>Nếu MAC đích chưa biết → gửi ra tất cả cổng trừ cổng vào (<strong>Flooding</strong>)</li>
+        <li>Nếu MAC đích là FF:FF:FF:FF:FF:FF → Broadcast, gửi ra tất cả cổng</li>
+      </ol>
+      <p><strong>So sánh Switch và Hub:</strong></p>
+      <table class="tbl">
+        <tr><th>Tiêu chí</th><th>Hub</th><th>Switch</th></tr>
+        <tr><td>Tầng OSI</td><td>Tầng 1</td><td>Tầng 2</td></tr>
+        <tr><td>Địa chỉ dùng</td><td>Không dùng</td><td>MAC Address</td></tr>
+        <tr><td>Collision Domain</td><td>1 chung cho tất cả</td><td>Mỗi cổng là 1 collision domain riêng</td></tr>
+        <tr><td>Broadcast Domain</td><td>1 chung</td><td>1 chung (trừ khi có VLAN)</td></tr>
+        <tr><td>Hiệu suất</td><td>Thấp (chia sẻ)</td><td>Cao (full bandwidth mỗi cổng)</td></tr>
+        <tr><td>Bảo mật</td><td>Không (broadcast tất cả)</td><td>Tốt hơn (unicast đúng đích)</td></tr>
+        <tr><td>Chế độ duplex</td><td>Half duplex</td><td>Full duplex</td></tr>
+      </table>
+      <p><strong>Các chức năng nâng cao của Switch:</strong></p>
+      <ul>
+        <li><strong>VLAN:</strong> Phân đoạn mạng logic (đã học Chủ đề 7)</li>
+        <li><strong>STP (Spanning Tree Protocol):</strong> Ngăn vòng lặp trong mạng có đường dự phòng</li>
+        <li><strong>Port Security:</strong> Giới hạn MAC được phép trên từng cổng</li>
+        <li><strong>PoE (Power over Ethernet):</strong> Cấp điện cho IP Phone, Camera IP qua cáp mạng</li>
+        <li><strong>QoS:</strong> Ưu tiên traffic quan trọng (VoIP, video)</li>
+        <li><strong>Link Aggregation (EtherChannel):</strong> Gom nhiều cổng vật lý thành 1 đường logic tốc độ cao hơn</li>
+      </ul>
+      <div class="example">Switch 24 cổng, Máy A (cổng 1, MAC AA:AA) gửi frame đến Máy B (cổng 5, MAC BB:BB). Switch đã có trong CAM Table: BB:BB → cổng 5. Switch gửi frame chỉ ra cổng 5. Máy ở cổng 2, 3, 4, 6...24 không nhận được frame này → không bị nghe lén, băng thông không bị chiếm.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Địa chỉ Default Gateway</div>
+      <div class="def-box">
+        <strong>Default Gateway</strong> là địa chỉ IP của Router (hoặc thiết bị định tuyến) mà máy tính gửi tất cả các gói tin có đích đến nằm ngoài mạng nội bộ của nó.
+      </div>
+      <p><strong>Cơ chế hoạt động:</strong></p>
+      <ol>
+        <li>Máy A (IP: 192.168.1.10, Subnet: 192.168.1.0/24) muốn gửi đến máy B (IP: 8.8.8.8 – Google DNS)</li>
+        <li>Máy A kiểm tra: 8.8.8.8 có trong mạng 192.168.1.0/24 không? → Không</li>
+        <li>Máy A gửi gói tin đến <strong>Default Gateway</strong> (ví dụ: 192.168.1.1 – địa chỉ Router)</li>
+        <li>Router nhận gói, tra bảng định tuyến, chuyển tiếp gói tin về phía đúng hướng</li>
+      </ol>
+      <p><strong>Cấu hình Default Gateway:</strong></p>
+      <ul>
+        <li><strong>Thủ công:</strong> Network Settings → IPv4 → Gateway: 192.168.1.1</li>
+        <li><strong>Tự động qua DHCP:</strong> DHCP server phân phối cả IP, Subnet Mask, Gateway, DNS</li>
+        <li><strong>Trên Router Cisco:</strong> <code>ip route 0.0.0.0 0.0.0.0 [IP_next_hop]</code> (default route)</li>
+        <li><strong>Trên Switch (để quản lý):</strong> <code>ip default-gateway 192.168.1.1</code></li>
+      </ul>
+      <div class="note">Nếu Default Gateway cấu hình sai hoặc Router/Gateway down → máy tính không truy cập được Internet nhưng vẫn truy cập được các máy khác trong cùng mạng LAN.</div>
+      <div class="example">Mạng công ty: Dải IP 192.168.10.0/24. Router có IP 192.168.10.1 (đây là Default Gateway của tất cả máy). Máy nhân viên vào Gmail (google.com) → Gửi đến 192.168.10.1 → Router định tuyến ra Internet → Trả về mail.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== CHỦ ĐỀ 18 ===== -->
+<div class="topic" id="t18">
+  <div class="topic-header" onclick="toggle(this)">
+    <div class="topic-num">18</div>
+    <div class="topic-title">So sánh chi tiết Hub và Switch · Tổng ôn</div>
+    <div class="topic-toggle">▼</div>
+  </div>
+  <div class="topic-body">
+
+    <div class="section">
+      <div class="section-title">1. Cơ chế hoạt động của Hub (tóm tắt chi tiết)</div>
+      <p><strong>Bản chất:</strong> Hub là <em>bộ chia tín hiệu điện</em> (multiport repeater). Nó không quan tâm đến dữ liệu, chỉ biết khuếch đại và phát tín hiệu điện.</p>
+      <p><strong>Các loại Hub:</strong></p>
+      <ul>
+        <li><strong>Passive Hub:</strong> Chỉ phân chia tín hiệu, không khuếch đại → làm yếu tín hiệu.</li>
+        <li><strong>Active Hub:</strong> Khuếch đại tín hiệu trước khi phát ra. Phổ biến hơn.</li>
+        <li><strong>Intelligent Hub:</strong> Có thêm khả năng quản lý (SNMP), giám sát từng cổng.</li>
+      </ul>
+      <p><strong>Vấn đề với Hub:</strong></p>
+      <ul>
+        <li><strong>Xung đột (Collision):</strong> Tất cả thiết bị chia sẻ 1 collision domain. Số thiết bị càng nhiều, xung đột càng nhiều, hiệu suất càng giảm. Hub 10 Mbps với 10 máy: thực tế mỗi máy chỉ ~1 Mbps.</li>
+        <li><strong>Bảo mật kém:</strong> Dùng Wireshark trên bất kỳ máy nào cắm vào hub có thể bắt được traffic của tất cả máy.</li>
+        <li><strong>Không hỗ trợ Full Duplex:</strong> Tại một thời điểm, chỉ 1 thiết bị được gửi → Half duplex.</li>
+        <li><strong>Không phân đoạn được:</strong> Không hỗ trợ VLAN hay bất kỳ phân đoạn logic nào.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. Cơ chế hoạt động của Switch (tóm tắt chi tiết)</div>
+      <p><strong>Bản chất:</strong> Switch là <em>bộ chuyển mạch thông minh</em>. Nó xử lý frame ở tầng 2, dùng MAC address để đưa frame đến đúng đích.</p>
+      <p><strong>Ba quyết định của Switch khi nhận frame:</strong></p>
+      <ul>
+        <li><strong>1. Forward (Chuyển tiếp):</strong> MAC đích có trong CAM Table và nằm ở cổng khác cổng vào → Chuyển frame ra cổng đó.</li>
+        <li><strong>2. Flood (Tràn):</strong> MAC đích chưa có trong CAM Table → Gửi ra tất cả cổng trừ cổng vào (giống hub tạm thời).</li>
+        <li><strong>3. Filter (Lọc):</strong> MAC đích có trong CAM Table và nằm ở cùng cổng vào → Bỏ frame (vì thiết bị đích đã ở cùng segment, đã nhận được rồi).</li>
+      </ul>
+      <p><strong>Các chế độ chuyển mạch (Switching Mode):</strong></p>
+      <table class="tbl">
+        <tr><th>Chế độ</th><th>Cơ chế</th><th>Độ trễ</th><th>Phát hiện lỗi</th></tr>
+        <tr><td><strong>Store-and-Forward</strong></td><td>Nhận toàn bộ frame, kiểm tra FCS, mới chuyển tiếp</td><td>Cao nhất</td><td>Có – loại bỏ frame lỗi</td></tr>
+        <tr><td><strong>Cut-Through</strong></td><td>Đọc chỉ phần MAC đích (6 byte đầu), chuyển tiếp ngay</td><td>Thấp nhất</td><td>Không</td></tr>
+        <tr><td><strong>Fragment-Free</strong></td><td>Đọc 64 byte đầu (đủ để phát hiện collision fragments), rồi chuyển tiếp</td><td>Trung bình</td><td>Một phần</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. Bảng so sánh tổng hợp Hub vs Switch</div>
+      <table class="tbl">
+        <tr><th>Tiêu chí</th><th>Hub</th><th>Switch</th></tr>
+        <tr><td>Tầng OSI</td><td>Tầng 1 (Physical)</td><td>Tầng 2 (Data Link)</td></tr>
+        <tr><td>Địa chỉ xử lý</td><td>Không xử lý</td><td>MAC Address 48-bit</td></tr>
+        <tr><td>Phương thức gửi</td><td>Broadcast mọi cổng</td><td>Unicast đúng cổng đích</td></tr>
+        <tr><td>Collision domain</td><td>1 cho toàn bộ</td><td>Mỗi cổng = 1 collision domain</td></tr>
+        <tr><td>Broadcast domain</td><td>1 cho toàn bộ</td><td>1 (hoặc chia bằng VLAN)</td></tr>
+        <tr><td>Băng thông</td><td>Chia sẻ</td><td>Dedicated mỗi cổng</td></tr>
+        <tr><td>Duplex</td><td>Half Duplex</td><td>Full Duplex</td></tr>
+        <tr><td>Bảo mật</td><td>Không có (dễ nghe lén)</td><td>Tốt hơn, hỗ trợ Port Security</td></tr>
+        <tr><td>VLAN</td><td>Không hỗ trợ</td><td>Hỗ trợ</td></tr>
+        <tr><td>Bảng lưu trữ</td><td>Không có</td><td>CAM Table (MAC Address Table)</td></tr>
+        <tr><td>Hiệu suất</td><td>Giảm khi nhiều thiết bị</td><td>Ổn định với nhiều thiết bị</td></tr>
+        <tr><td>Giá</td><td>Rẻ hơn</td><td>Đắt hơn</td></tr>
+        <tr><td>Tình trạng</td><td>Lỗi thời, không còn sản xuất</td><td>Thiết bị tiêu chuẩn hiện đại</td></tr>
+      </table>
+      <div class="example">Thí nghiệm minh họa: Mạng 10 máy Hub 10 Mbps: Dùng phần mềm đo thực tế chỉ đạt ~0.8 Mbps/máy do xung đột liên tục. Mạng 10 máy Switch 10 Mbps: Mỗi máy vẫn đạt ~10 Mbps vì không xung đột, mỗi cổng độc lập.</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">📚 Tóm tắt nhanh để nhớ trước thi</div>
+      <table class="tbl">
+        <tr><th>Chủ đề</th><th>Keyword cần nhớ</th></tr>
+        <tr><td>CD1 – Mạng & Đặc trưng</td><td>Kết nối chia sẻ, tốc độ – trễ – tin cậy – giao thức</td></tr>
+        <tr><td>CD2 – Phân loại</td><td>PAN/LAN/MAN/WAN/GAN, P2P vs Client/Server</td></tr>
+        <tr><td>CD3 – Thiết bị & Cáp</td><td>Hub L1, Switch L2, Router L3; UTP/quang/không dây</td></tr>
+        <tr><td>CD4 – Truy nhập & Tôpô</td><td>CSMA/CD (Ethernet), CSMA/CA (Wi-Fi); Star/Bus/Ring/Mesh</td></tr>
+        <tr><td>CD5 – Thiết bị LAN & Ethernet</td><td>NIC/MAC, Switch, CSMA/CD, Frame, 10/100/1000 Mbps</td></tr>
+        <tr><td>CD6 – Thiết kế & Phân đoạn</td><td>3 lớp Access/Distribution/Core; VLAN, Router phân đoạn</td></tr>
+        <tr><td>CD7 – Tòa nhà & VLAN</td><td>Cây phân cấp, VLAN: Port-based, 802.1Q Trunk, Inter-VLAN</td></tr>
+        <tr><td>CD8 – Router chức năng</td><td>L3, định tuyến, NAT, ACL, DHCP; Cisco: RAM/NVRAM/Flash/ROM</td></tr>
+        <tr><td>CD9 – Remote Access</td><td>PPP, RDP, SSH; PAP/CHAP/EAP/OTP</td></tr>
+        <tr><td>CD10 – RADIUS & VPN</td><td>AAA tập trung; Remote Access / Site-to-Site; IPSec/SSL</td></tr>
+        <tr><td>CD11 – Bảo mật & Proxy</td><td>Lỗ hổng, chính sách, threat actor; Forward/Reverse Proxy</td></tr>
+        <tr><td>CD12 – Lỗ hổng & Squid</td><td>CVSS A/B/C/D; Squid squid.conf, ACL, Transparent</td></tr>
+        <tr><td>CD13 – Mức bảo vệ & Tấn công</td><td>Defense in Depth 6 lớp; DDoS/MITM/Phishing/Ransomware/SQLi</td></tr>
+        <tr><td>CD14 – Firewall chức năng</td><td>Packet filter, Stateful, NAT, DPI; Default Deny, DMZ</td></tr>
+        <tr><td>CD15 – Phân loại Firewall</td><td>Packet→Stateful→Application→NGFW→WAF; Điểm yếu</td></tr>
+        <tr><td>CD16 – Hub & Router</td><td>Hub: broadcast tất cả, L1; Router: CPU/RAM/NVRAM/Flash/ROM</td></tr>
+        <tr><td>CD17 – Switch & Gateway</td><td>Switch: CAM Table, học MAC, 3 quyết định; Gateway = IP Router</td></tr>
+        <tr><td>CD18 – Hub vs Switch</td><td>Hub: 1 collision domain, half duplex; Switch: mỗi cổng riêng, full duplex, CAM</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<button class="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<script>
+  // Mở topic đầu tiên theo mặc định, đóng các topic khác
+  document.querySelectorAll('.topic').forEach((t, i) => {
+    if (i === 0) t.classList.add('open');
+    else t.classList.remove('open');
+  });
+
+  function toggle(header) {
+    const topic = header.parentElement;
+    topic.classList.toggle('open');
+  }
+
+  function toggleAll() {
+    const btn = document.querySelector('.open-all-btn');
+    const allOpen = document.querySelectorAll('.topic.open').length === document.querySelectorAll('.topic').length;
+    document.querySelectorAll('.topic').forEach(t => {
+      if (allOpen) t.classList.remove('open');
+      else t.classList.add('open');
+    });
+    btn.textContent = allOpen ? '📂 Mở tất cả' : '📁 Đóng tất cả';
+  }
+</script>
+</body>
+</html>
